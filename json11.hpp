@@ -142,12 +142,16 @@ public:
     bool is_array()  const { return type() == ARRAY; }
     bool is_object() const { return type() == OBJECT; }
 
-    // Return the enclosed value if this is a number, 0 otherwise. Note that json11 does not
+    // Return the enclosed value if this is a number, parse a string if it's a string,
+    // return 0 if neither a number nor a parseable string. Note that json11 does not
     // distinguish between integer and non-integer numbers - number_value() and int64_value()
     // can both be applied to a NUMBER-typed object.
     double number_value() const;
     int64_ int64_value() const;
     uint64_ uint64_value() const;
+
+    // Return the enclosed string if this is a string, "" otherwise.
+    std::string as_string() const;
 
     // Return the enclosed value if this is a boolean, false otherwise.
     bool bool_value() const;
@@ -235,6 +239,7 @@ protected:
     virtual uint64_ uint64_value() const;
     virtual bool bool_value() const;
     virtual const std::string &string_value() const;
+    virtual std::string as_string() const;
     virtual const Json::array &array_items() const;
     virtual const Json &operator[](size_t i) const;
     virtual const Json::object &object_items() const;
