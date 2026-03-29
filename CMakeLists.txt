@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.2)
+cmake_minimum_required(VERSION 3.2...3.30)
 project(json11 VERSION 1.0.0 LANGUAGES CXX)
 
 enable_testing()
