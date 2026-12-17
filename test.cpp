@@ -42,6 +42,7 @@
 #include <type_traits>
 
 #include <climits>
+#include <cerrno>
 
 // Insert user-defined prefix code (includes, function declarations, etc)
 // to set up a custom test suite
@@ -274,6 +275,23 @@ JSON11_TEST_CASE(json11_test) {
                 JSON11_TEST_ASSERT(tst.expect_parse_res == res[0]);
             }
         }
+    }
+    {
+        // A stale ERANGE must not force later integer tokens through strtod/double
+        const string overflow_json = R"({"a":99999999999999999999,"b":9223372036854775807,"c":-9223372036854775807})";
+        string err;
+        Json parsed = Json::parse(overflow_json, err);
+        JSON11_TEST_ASSERT(err.empty());
+        JSON11_TEST_ASSERT(parsed["b"].uint64_value() == 9223372036854775807ULL);
+        JSON11_TEST_ASSERT(parsed["b"].int64_value() == 9223372036854775807LL);
+        JSON11_TEST_ASSERT(parsed["c"].int64_value() == -9223372036854775807LL);
+
+        errno = ERANGE;
+        parsed = Json::parse(R"({"a":9223372036854775806,"b":-9223372036854775806})", err);
+        JSON11_TEST_ASSERT(err.empty());
+        JSON11_TEST_ASSERT(parsed["a"].uint64_value() == 9223372036854775806ULL);
+        JSON11_TEST_ASSERT(parsed["a"].int64_value() == 9223372036854775806LL);
+        JSON11_TEST_ASSERT(parsed["b"].int64_value() == -9223372036854775806LL);
     }
     Json my_json = Json::object {
         { "key1", "value1" },

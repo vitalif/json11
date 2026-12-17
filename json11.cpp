@@ -651,6 +651,7 @@ struct JsonParser final {
                 if ((i - start_pos) <= (ceil(std::numeric_limits<int64_>::digits * std::log10(2) + 1/*sign*/) ))
                 {
                     // On Linux, the global errno variable is thread-specific
+                    errno = 0;
                     int64_t conv_val = std::atoll(str.c_str() + start_pos);
                     if (errno != ERANGE)
                         return conv_val;
@@ -660,6 +661,7 @@ struct JsonParser final {
             {
                 if ((i - start_pos) <= ceil(std::numeric_limits<uint64_>::digits * std::log10(2) ))
                 {
+                    errno = 0;
                     uint64_ conv_val = std::strtoull(str.c_str() + start_pos, 0, 10);
                     if (errno != ERANGE)
                         return conv_val; 
