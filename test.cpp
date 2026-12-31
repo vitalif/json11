@@ -221,6 +221,11 @@ JSON11_TEST_CASE(json11_test) {
     JSON11_TEST_ASSERT(Json("a").number_value() == 0);
     JSON11_TEST_ASSERT(Json("a").string_value() == "a");
     JSON11_TEST_ASSERT(Json().number_value() == 0);
+    JSON11_TEST_ASSERT(Json(-1).uint64_value() == 0);
+    JSON11_TEST_ASSERT(Json(-1.0).uint64_value() == 0);
+    JSON11_TEST_ASSERT(Json("-1").uint64_value() == 0);
+    JSON11_TEST_ASSERT(Json("- 1").uint64_value() == 0);
+    JSON11_TEST_ASSERT(Json("18446744073709551615").uint64_value() == UINT64_MAX);
 
     JSON11_TEST_ASSERT(obj == json);
     JSON11_TEST_ASSERT(Json(42) == Json(42.0));

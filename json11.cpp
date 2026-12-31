@@ -165,7 +165,7 @@ class JsonDouble final : public Value<Json::NUMBER, double> {
     bool bool_value() const override { return m_value != 0; }
     double number_value() const override { return static_cast<double>(m_value); }
     int64_ int64_value() const override { return static_cast<int64_>(m_value); }
-    uint64_ uint64_value() const override { return static_cast<uint64_>(m_value); }
+    uint64_ uint64_value() const override { return m_value < 0 ? 0 : static_cast<uint64_>(m_value); }
     bool equals(const JsonValue * other) const override { return m_value == other->number_value(); }
     bool less(const JsonValue * other)   const override { return m_value <  other->number_value(); }
 public:
@@ -177,7 +177,7 @@ class JsonInt64 final : public Value<Json::NUMBER, int64_> {
     bool bool_value() const override { return m_value != 0; }
     double number_value() const override { return static_cast<double>(m_value); }
     int64_ int64_value() const override { return static_cast<int64_>(m_value); }
-    uint64_ uint64_value() const override { return static_cast<uint64_>(m_value); }
+    uint64_ uint64_value() const override { return m_value < 0 ? 0 : static_cast<uint64_>(m_value); }
     bool equals(const JsonValue * other) const override { return m_value == other->number_value(); }
     bool less(const JsonValue * other)   const override { return m_value <  other->number_value(); }
 public:
@@ -224,8 +224,13 @@ class JsonString final : public Value<Json::STRING, string> {
     }
     uint64_ uint64_value() const override
     {
+        const char *p = m_value.c_str();
+        while (*p == ' ' || *p == '\t' || *p == '\r' || *p == '\n')
+            p++;
+        if (*p == '-')
+            return 0;
         char *endptr = NULL;
-        uint64_ v = strtoull(m_value.c_str(), &endptr, 10);
+        uint64_ v = strtoull(p, &endptr, 10);
         if (endptr < m_value.c_str()+m_value.length())
             v = 0;
         return v;
