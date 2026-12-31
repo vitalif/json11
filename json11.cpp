@@ -205,7 +205,7 @@ public:
 class JsonString final : public Value<Json::STRING, string> {
     string as_string() const override { return m_value; }
     const string &string_value() const override { return m_value; }
-    bool bool_value() const override { return m_value != "" && m_value != "0"; }
+    bool bool_value() const override { return m_value != "" && m_value != "0" && m_value != "false" && m_value != "no" && m_value != "off"; }
     double number_value() const override
     {
         char *endptr = NULL;

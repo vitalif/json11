@@ -298,6 +298,17 @@ JSON11_TEST_CASE(json11_test) {
         JSON11_TEST_ASSERT(parsed["a"].int64_value() == 9223372036854775806LL);
         JSON11_TEST_ASSERT(parsed["b"].int64_value() == -9223372036854775806LL);
     }
+    {
+        JSON11_TEST_ASSERT(!Json("").bool_value());
+        JSON11_TEST_ASSERT(!Json("0").bool_value());
+        JSON11_TEST_ASSERT(!Json("false").bool_value());
+        JSON11_TEST_ASSERT(!Json("no").bool_value());
+        JSON11_TEST_ASSERT(!Json("off").bool_value());
+        JSON11_TEST_ASSERT(Json("on").bool_value());
+        JSON11_TEST_ASSERT(Json("1").bool_value());
+        JSON11_TEST_ASSERT(Json("true").bool_value());
+        JSON11_TEST_ASSERT(Json("yes").bool_value());
+    }
     Json my_json = Json::object {
         { "key1", "value1" },
         { "key2", false },
