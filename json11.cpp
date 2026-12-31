@@ -165,7 +165,7 @@ class JsonDouble final : public Value<Json::NUMBER, double> {
     bool bool_value() const override { return m_value != 0; }
     double number_value() const override { return static_cast<double>(m_value); }
     int64_ int64_value() const override { return static_cast<int64_>(m_value); }
-    uint64_ uint64_value() const override { return m_value < 0 ? 0 : static_cast<uint64_>(m_value); }
+    uint64_ uint64_value() const override { return m_value < 0 ? 0 : (m_value > UINT64_MAX ? UINT64_MAX : static_cast<uint64_>(m_value)); }
     bool equals(const JsonValue * other) const override { return m_value == other->number_value(); }
     bool less(const JsonValue * other)   const override { return m_value <  other->number_value(); }
 public:
